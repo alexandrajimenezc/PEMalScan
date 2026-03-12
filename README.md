@@ -89,4 +89,13 @@ Ambas herramientas comparten el mismo motor de detección avanzado:
 *   ** Modo Aprendizaje**: Iconos interactivos `?` y explicaciones detalladas sobre APIs (Nt*), secciones (.text, .rsrc) y técnicas de malware.
 
 ---
+
+## 🔒 Privacidad y Seguridad
+
+PEMalScan ha sido diseñado con un enfoque de **cero intrusión**:
+- **Servidor Local**: La extensión solo levanta un servidor HTTP local cuando el usuario solicita "Abrir en Navegador" para reportes pesados. Este servidor es temporal y se puede apagar manualmente con el botón 🛑.
+- **Gestión de Archivos**: La herramienta no modifica ni borra archivos del sistema sin intervención. La limpieza de caché es un proceso manual guiado para garantizar la máxima transparencia en entornos VS Code.
+- **Sin Telemetría**: La herramienta no envía datos a servidores externos; todo el análisis ocurre localmente en tu máquina.
+
+---
 *Desarrollado para el análisis proactivo de la superficie de ataque en Windows.*

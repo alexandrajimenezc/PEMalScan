@@ -3,7 +3,7 @@
   "displayName": "PEMalScan - Advanced PE Malware Hunter",
   "description": "Explora y analiza binarios PE (EXE, DLL) directamente desde VS Code.",
   "version": "1.0.0",
-  "publisher": "alexandra-jimenez",
+  "publisher": "ts-angular-snippets-soygeekgirl",
   "icon": "ui/icon.png",
   "repository": {
     "type": "git",
