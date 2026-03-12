@@ -1,0 +1,33 @@
+# IDEs y OS
+.vscode/
+.idea/
+.history/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+node_modules/
+
+# Node.js / Extension
+package-lock.json
+*.vsix
+vscode-pemalscan/out/
+
+# Go / Binaries
+PEMalScan.exe
+pe_scanner.exe
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+
+# Cache y Datos Locales
+cache/
+scan_result.json
+scan_result.old.json
+results.json
+*.log

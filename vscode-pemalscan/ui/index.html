@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PE MALWARE SCANNER — Binary Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ── HEADER ──────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="url(#lg)"/>
+          <path d="M8 10h12M8 14h8M8 18h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+        </svg>
+        <span class="logo-text">PEMalware<span class="logo-accent">Scanner</span></span>
+      </div>
+      <button id="scan-btn" class="btn-premium" style="margin-left: 16px;">
+        <span class="btn-icon">⚡</span>
+        <span class="loader"></span>
+        <span class="btn-text">Lanzar Escaneo</span>
+      </button>
+      <button id="cancel-btn" class="btn-premium secondary" style="margin-left: 8px; display: none; color: #f87171; border-color: rgba(248, 113, 113, 0.3);">
+        <span class="btn-icon">⏹</span>
+        <span class="btn-text">Detener</span>
+      </button>
+      <button id="learner-toggle" class="btn-premium secondary" style="margin-left: 8px;">
+        <span class="btn-icon">🎓</span>
+        <span class="btn-text">Modo Aprendizaje (OFF)</span>
+      </button>
+      <button id="clear-cache-btn" class="btn-premium secondary" title="Limpiar todos los datos guardados" style="margin-left: 8px;">
+        <span class="btn-icon">🗑</span>
+        <span class="btn-text">Limpiar Cache</span>
+      </button>
+      <button id="open-externally-btn" class="btn-premium" style="margin-left: 8px; display: none; background: linear-gradient(135deg, #10b981, #059669);">
+        <span class="btn-icon">🌐</span>
+        <span class="btn-text">Abrir en Navegador</span>
+      </button>
+      <button id="stop-server-btn" class="btn-premium secondary" title="Detener el servidor local" style="margin-left: 8px; display: none; color: #f87171; border-color: rgba(248, 113, 113, 0.3);">
+        <span class="btn-icon">🛑</span>
+        <span class="btn-text">Parar Servidor</span>
+      </button>
+    </div>
+
+
+    <div class="header-meta" id="header-meta">Cargando...</div>
+  </header>
+
+  <!-- ── MAIN LAYOUT ─────────────────────────────────────── -->
+  <div class="layout">
+
+    <!-- Columna izquierda: lista de binarios -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="search" class="search" type="text" placeholder="Buscar binario..." />
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="exe">EXE</button>
+          <button class="filter-btn" data-filter="dll">DLL</button>
+          <button class="filter-btn" data-filter="running">Corriendo</button>
+          <button class="filter-btn" data-filter="highrisk" style="color:#f87171">⚠ Riesgo Alto</button>
+        </div>
+      </div>
+      <div class="binary-count" id="binary-count">—</div>
+      <ul class="binary-list" id="binary-list"></ul>
+    </aside>
+
+    <!-- Columna central: detalle del binario seleccionado -->
+    <main class="detail" id="detail">
+      <div class="detail-empty">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="16" fill="#1e1e2e"/>
+          <path d="M20 24h24M20 32h16M20 40h20" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <p>Selecciona un binario</p>
+      </div>
+    </main>
+
+    <!-- Columna derecha: estadísticas globales -->
+    <aside class="stats-panel">
+      <h2 class="stats-title">Global Stats</h2>
+      <div class="stat-section">
+        <h3>Librerías más usadas</h3>
+        <ul id="top-dlls" class="stat-list"></ul>
+      </div>
+
+      <div class="stat-section">
+        <h3>Binarios de Alto Riesgo</h3>
+        <ul id="top-threats" class="stat-list"></ul>
+      </div>
+
+      <div class="stat-section">
+        <h3>Funciones más comunes</h3>
+        <ul id="top-funcs" class="stat-list"></ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="js/explanations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

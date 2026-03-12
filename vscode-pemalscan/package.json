@@ -1,0 +1,99 @@
+{
+  "name": "pemalscan-vscode",
+  "displayName": "PEMalScan - Advanced PE Malware Hunter",
+  "description": "Explora y analiza binarios PE (EXE, DLL) directamente desde VS Code.",
+  "version": "1.0.0",
+  "publisher": "alexandra-jimenez",
+  "icon": "ui/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alexandra-jimenez/PEMalScan"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pemalscan.scanFolder",
+        "title": "PEMalScan: Escanear esta carpeta",
+        "category": "PEMalScan",
+        "icon": "$(search)"
+      },
+      {
+        "command": "pemalscan.openDashboard",
+        "title": "PEMalScan: Abrir Dashboard Visual",
+        "category": "PEMalScan",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "pemalscan.clearCache",
+        "title": "PEMalScan: Borrar Cache de Escaneo",
+        "category": "PEMalScan",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "pemalscan.cancelScan",
+        "title": "PEMalScan: Detener Escaneo en curso",
+        "category": "PEMalScan",
+        "icon": "$(stop)"
+      },
+      {
+        "command": "pemalscan.openExternally",
+        "title": "PEMalScan: Abrir en Navegador Externo",
+        "category": "PEMalScan",
+        "icon": "$(link-external)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "pemalscan.scanFolder",
+          "group": "7_modification",
+          "when": "explorerResourceIsFolder"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "pemalscan.openDashboard",
+          "when": "view == pemalscan-sidebar",
+          "group": "navigation"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pemalscan-explorer",
+          "title": "PEMalScan",
+          "icon": "ui/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "pemalscan-explorer": [
+        {
+          "id": "pemalscan-sidebar",
+          "name": "Acciones Rápidas"
+        }
+      ]
+    }
+  },
+
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "node ./test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "eslint": "^8.28.0"
+  }
+}
