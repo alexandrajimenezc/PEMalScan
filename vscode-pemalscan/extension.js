@@ -86,7 +86,6 @@ function activate(context) {
 				contentType = 'font/ttf';
 				filePath = url.startsWith('/ui/') ? path.join(context.extensionPath, url) : path.join(uiPath, url);
 			}
-
 			if (filePath && fs.existsSync(filePath)) {
 				res.writeHead(200, { 'Content-Type': contentType });
 				res.end(fs.readFileSync(filePath));
@@ -224,15 +223,8 @@ function activate(context) {
 
 	// Comando: Borrar Cache
 	let clearCacheCommand = vscode.commands.registerCommand('pemalscan.clearCache', async () => {
-		const cachePath = path.join(context.extensionPath, 'cache', 'scan_result.json');
-		try {
-			if (fs.existsSync(cachePath)) {
-				fs.writeFileSync(cachePath, '{}', 'utf8');
-				vscode.window.showInformationMessage('Cache de PEMalScan limpiada.');
-			}
-		} catch (err) {
-			vscode.window.showErrorMessage('No se pudo limpiar la cache: ' + err.message);
-		}
+		const cachePath = path.join(context.extensionPath, 'cache');
+		vscode.window.showInformationMessage(`Para limpiar la caché manualmente, borra los archivos en: ${cachePath}`);
 	});
 
 	// Comando: Abrir Dashboard
@@ -362,12 +354,19 @@ function getWebviewContent(webview, context, outputChannel) {
 			</script>
 		</head>
 		<body>
-			<!-- El contenido exacto de index.html se cargará aquí dinámicamente o por reemplazo -->
-			${fs.readFileSync(path.join(uiPath, 'index.html'), 'utf8')
-				.replace('<link rel="stylesheet" href="style.css" />', '') // Quitar css original
-				.replace('<script src="js/explanations.js"></script>', '') // Quitar scripts originales
-				.replace('<script src="app.js"></script>', '')
-			}
+			<!-- El contenido de index.html se inyecta procesado para evitar anidamiento de tags -->
+			${(() => {
+				const rawHtml = fs.readFileSync(path.join(uiPath, 'index.html'), 'utf8');
+				// Extraer solo el contenido dentro de <body>...</body> si existe
+				const bodyMatch = rawHtml.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+				let bodyContent = bodyMatch ? bodyMatch[1] : rawHtml;
+				
+				// Limpiar scripts y estilos originales que inyectamos manualmente
+				return bodyContent
+					.replace(/<link rel="stylesheet" href="style.css" ?\/?>/gi, '')
+					.replace(/<script src="js\/explanations.js"><\/script>/gi, '')
+					.replace(/<script src="app.js"><\/script>/gi, '');
+			})()}
 			<script src="${explanationsJsUri}"></script>
 			<script src="${appJsUri}"></script>
 		</body>

@@ -477,10 +477,7 @@ function toggleLearnerMode() {
   if (globalStats) renderStats(globalStats);
 }
 
-// listener en bootstrap
-document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('learner-toggle')?.addEventListener('click', toggleLearnerMode);
-});
+
 // Fallback en caso de que DOMContentLoaded ya haya pasado
 if (document.readyState === "complete" || document.readyState === "interactive") {
     document.getElementById('learner-toggle')?.addEventListener('click', toggleLearnerMode);
